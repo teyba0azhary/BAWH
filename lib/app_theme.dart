@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -18,6 +19,20 @@ class AppTheme {
       primary: AppColors.primary,
       secondary: AppColors.secondary,
       surface: AppColors.card,
+      error: AppColors.sos,
+    ),
+  );
+
+  static final lightTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: const Color(0xFFF4F7FA),
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.primary,
+      onPrimary: AppColors.background,
+      secondary: AppColors.secondary,
+      surface: Colors.white,
+      onSurface: AppColors.background,
       error: AppColors.sos,
     ),
   );
