@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'app_theme.dart';
 import 'routes.dart';
+import 'screens/Jood/listening_screen.dart';
+import 'screens/Jood/home_control_screen.dart';
+import 'screens/Jood/confirm_command_screen.dart';
+import 'screens/Jood/command_status_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -42,15 +46,24 @@ class MyApp extends StatelessWidget {
         );
       },
 
-      routes: {
-        AppRoutes.welcome: (_) => const RouteTestScreen(),
+routes: {
+AppRoutes.welcome: (_) => const RouteTestScreen(),
 
-        for (final page in pageTitles.entries)
-          page.key: (_) => Scaffold(
-            appBar: AppBar(title: Text(page.value)),
-            body: Center(child: Text(page.value)),
-          ),
-      },
+AppRoutes.listening: (_) => const ListeningScreen(),
+AppRoutes.homeControl: (_) => const HomeControlScreen(),
+AppRoutes.confirmCommand: (_) => const ConfirmCommandScreen(),
+AppRoutes.commandStatus: (_) => const CommandStatusScreen(),
+
+for (final page in pageTitles.entries)
+if (page.key != AppRoutes.listening &&
+page.key != AppRoutes.homeControl &&
+page.key != AppRoutes.confirmCommand &&
+page.key != AppRoutes.commandStatus)
+page.key: (_) => Scaffold(
+appBar: AppBar(title: Text(page.value)),
+body: Center(child: Text(page.value)),
+),
+},
     );
   }
 }
